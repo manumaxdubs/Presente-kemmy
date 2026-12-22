@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090609">
+<title>KEMMY — Meu Universo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--night:#080609;--black:#050407;--wine:#260713;--wine2:#480d24;--red:#a51d3d;--rose:#d77b89;--gold:#c9a96b;--pale:#f4e8df;--muted:#c3afb3;--line:#9c667455}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#421126 0,#180914 38%,var(--night) 78%);color:var(--pale);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background-image:radial-gradient(#d8bd8b 0.65px,transparent .65px);background-size:23px 23px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#f8e6bd;box-shadow:0 0 8px 2px #d8b56d88;animation:twinkle var(--speed) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.12;transform:scale(.6)}to{opacity:1;transform:scale(1.8)}}
+.petal{position:fixed;top:-35px;z-index:3;pointer-events:none;color:#a51d3d;text-shadow:0 0 12px #c13a5b;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:0}}
+main,.nav,footer{position:relative;z-index:1}.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 20px;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;width:min(78vw,650px);aspect-ratio:1;border:1px solid #c9a96b33;border-radius:50%;box-shadow:0 0 90px #8d173833,inset 0 0 90px #8d173822;z-index:-1;animation:halo 8s ease-in-out infinite alternate}
+@keyframes halo{to{transform:scale(1.08);opacity:.5}}
+.ornament{color:var(--gold);font-size:1.4rem;letter-spacing:.5em}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-top:15px}
+.hero h1{font-family:'IM Fell English',serif;font-size:clamp(3.4rem,13vw,8.8rem);font-weight:400;letter-spacing:.15em;margin:18px 0 8px;color:#f1d9a7;text-shadow:0 0 12px #c98c68,0 0 45px #8e173b;opacity:0;animation:nameReveal 3.2s .4s forwards}
+@keyframes nameReveal{0%{opacity:0;filter:blur(12px);letter-spacing:.8em;text-shadow:0 0 60px #e8c98a}65%{opacity:1}100%{opacity:1;filter:blur(0);letter-spacing:.15em}}
+.hero .subtitle{font-family:'IM Fell English',serif;font-style:italic;color:#e1c6c3;font-size:clamp(1.2rem,3vw,1.7rem);margin:0 0 12px}
+.hero p{max-width:560px;color:#d0bdc1;line-height:1.8;font-size:1.18rem}
+.btn{display:inline-block;border:1px solid var(--gold);background:linear-gradient(135deg,#4b1027,#160a12);color:#f7e8ca;padding:13px 25px;border-radius:3px;text-decoration:none;letter-spacing:.1em;font:11px Arial,sans-serif;text-transform:uppercase;margin:13px 7px;cursor:pointer;transition:.3s;box-shadow:0 8px 25px #0005}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 25px #a51d3d77;border-color:#f0d49b}
+.nav{position:sticky;top:0;z-index:5;background:#080609eF;backdrop-filter:blur(14px);border-top:1px solid #c9a96b22;border-bottom:1px solid #c9a96b44;display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:12px 8px}
+.nav a{color:#e5d0bd;text-decoration:none;font:10px Arial,sans-serif;letter-spacing:.13em;padding:9px 10px;transition:.2s}.nav a:hover{color:var(--gold)}
+section{max-width:1000px;margin:auto;padding:88px 22px;scroll-margin-top:72px}.section-tag{text-align:center;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.36em;text-transform:uppercase}
+h2{text-align:center;font-family:'IM Fell English',serif;font-size:clamp(2.3rem,7vw,4rem);font-weight:400;color:#f0d8ad;margin:14px 0 20px}
+.intro{max-width:720px;margin:0 auto 35px;text-align:center;color:var(--muted);line-height:1.9;font-size:1.15rem}
+.panel{position:relative;background:linear-gradient(145deg,#210d18ed,#100910f2);border:1px solid #b18a624d;padding:clamp(23px,5vw,48px);box-shadow:0 22px 65px #0009}
+.panel:before,.panel:after{content:"✦";position:absolute;color:#c9a96b99;font-size:17px}.panel:before{top:12px;left:15px}.panel:after{right:15px;bottom:12px}
+.letter{font-size:1.2rem;line-height:2.05;color:#eadbd7;white-space:pre-line}.letter .sign{display:block;text-align:right;color:var(--gold);font-style:italic;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px}
+.tile{position:relative;padding:24px 22px;border:1px solid #9c667455;background:linear-gradient(145deg,#210e19dd,#100a10);min-height:130px;transition:.3s}
+.tile:hover{transform:translateY(-4px);border-color:#c9a96b99;box-shadow:0 12px 30px #0006}.tile b{display:block;color:var(--gold);font-family:'IM Fell English',serif;font-size:1.35rem;font-weight:400;margin-bottom:8px}.tile p{color:#cbb9bd;line-height:1.7;margin:0;font-size:1.05rem}
+.reasons{columns:2;column-gap:35px;padding-left:25px;color:#e4d3d1;line-height:1.9;font-size:1.05rem}.reasons li{break-inside:avoid;padding:3px 0}.reasons li::marker{color:var(--gold)}
+.romantic-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.memory{margin:0;background:linear-gradient(145deg,#21101a,#100910);border:1px solid #a77c6255;overflow:hidden;box-shadow:0 12px 35px #0007;transition:transform .35s,box-shadow .35s}
+.memory:hover{transform:translateY(-6px);box-shadow:0 18px 45px #000a}.memory img{display:block;width:100%;height:310px;object-fit:cover;filter:saturate(.85) contrast(1.04);transition:filter .4s}.memory:hover img{filter:saturate(1.05) contrast(1.04)}
+.memory figcaption{padding:14px;color:#e8d2d4;text-align:center;font-family:'IM Fell English',serif;font-style:italic;font-size:1.15rem}
+.musicbox{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}.music-title{font-family:'IM Fell English',serif;color:var(--gold);font-size:2rem}.music-note{font-size:3rem;color:#b75b70;text-shadow:0 0 22px #a51d3d;animation:beat 1.8s infinite}.small{font:11px Arial,sans-serif;color:#ad989f;line-height:1.7}.center{text-align:center}.gold{color:var(--gold)}
+#secret{display:none}.heart{color:#c23c5d;display:inline-block;animation:beat 1.3s infinite}@keyframes beat{50%{transform:scale(1.22)}}
+footer{text-align:center;padding:60px 20px;color:#bda6aa;border-top:1px solid #63374755;line-height:1.9;background:#05040788}
+@media(max-width:600px){.reasons{columns:1}.nav{gap:0}.nav a{font-size:9px;padding:8px 6px}.memory img{height:270px}section{padding:70px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<header class="hero" id="inicio">
+ <div class="ornament">✧ ❦ ✧</div>
+ <div class="eyebrow">um universo escrito para você</div>
+ <h1 id="name">KEMMY</h1>
+ <div class="subtitle">meu amor, minha estrela mais bonita</div>
+ <p>Entre bilhões de estrelas, este pequeno universo leva o seu nome. Cada detalhe foi preparado para celebrar você e tudo o que significa para mim.</p>
+ <button class="btn" id="enterUniverse" type="button">Entre no nosso universo ♡</button>
+ <div class="small" style="margin-top:24px;letter-spacing:.2em">✦ DESLIZE PARA DESCOBRIR ✦</div>
+</header>
+<nav class="nav">
+<a href="#historia">NOSSA HISTÓRIA</a><a href="#detalhes">DETALHES</a><a href="#carta">CARTA</a><a href="#motivos">100 MOTIVOS</a><a href="#galeria">LEMBRANÇAS</a><a href="#musica">NOSSA MÚSICA</a><a href="#saudade">CARTINHAS</a><a href="#futuro">FUTURO</a><a href="#final">SURPRESA</a>
+</nav>
+<main>
+<section id="historia"><div class="section-tag">capítulo I · onde tudo começou</div><h2>Nossa história</h2><p class="intro">Algumas histórias começam com um encontro. A nossa começou através de uma tela, mas nunca coube dentro dela.</p><div class="panel letter">Minha Kemmy,
+
+Entre tantas pessoas, conversas e caminhos, a vida fez nossos caminhos se cruzarem. Mesmo com quilômetros entre nós, você encontrou um jeito de estar presente nos meus dias.
+
+O que vivemos é nosso: feito de mensagens, chamadas, saudade, risadas, cuidado e vontade de transformar distância em abraço. A tela é só o lugar onde nos encontramos por enquanto; ela não diminui a importância que você tem para mim.
+
+Este pequeno universo é uma forma de dizer que a nossa história merece ser celebrada, com todos os detalhes que fazem dela algo único.</div></section>
+
+<section id="detalhes"><div class="section-tag">capítulo especial · só nosso</div><h2>As pequenas coisas que guardo</h2>
+<p class="intro">Porque amar também é prestar atenção. Às vezes, os detalhes mais simples acabam virando lembranças enormes.</p>
+<div class="grid">
+ <div class="tile"><b>O dia do nosso sim</b><p>Eu lembro de quando você me pediu em namoro. Fiquei tão feliz e ansioso que parecia que meu coração queria pular da cama. E minha resposta continua sendo a mesma: sim, meu amor. ♡</p></div>
+ <div class="tile"><b>Sua voz é especial</b><p>Eu admiro seu talento com dublagem e fandub. Gosto de ouvir você interpretando, dando vida às personagens e colocando um pedacinho de si em cada fala.</p></div>
+ <div class="tile"><b>Golden Hour</b><p>Você me falou dessa música uma vez. Eu guardei o nome até hoje. Talvez pareça pequeno, mas eu gosto de lembrar das coisas que você divide comigo — até das que você nem imagina que ficaram guardadas.</p></div>
+ <div class="tile"><b>Minha deusa</b><p>É assim que gosto de chamar você. Não porque precise ser perfeita, mas porque existe algo em você que eu admiro e que faz meu mundo ficar mais bonito.</p></div>
+ <div class="tile"><b>Seu jeitinho</b><p>Seu lado romântico, sua timidez, suas leituras, suas ideias e as pequenas particularidades que fazem você ser exatamente quem é.</p></div>
+ <div class="tile"><b>Mesmo através da tela</b><p>Nossas mensagens, chamadas, áudios e brincadeiras fazem parte da nossa história. A distância não apaga o valor dos momentos que já dividimos.</p></div>
+</div>
+<div class="panel letter" style="margin-top:22px">Kemmy, eu quero continuar conhecendo seus gostos, suas histórias, os livros que prendem sua atenção, as personagens que você dá voz e as músicas que acabam virando parte de nós. Quero continuar guardando esses pequenos detalhes — não por obrigação, mas porque gosto de ouvir você.</div>
+</section>
+<section id="carta"><div class="section-tag">capítulo II · palavras guardadas</div><h2>Uma carta para você</h2><p class="intro">Leia devagar. Imagine cada palavra como um abraço atravessando a distância.</p><div class="panel letter">Minha Kemmy,
+
+Hoje eu queria conseguir colocar o mundo inteiro diante de você para que pudesse escolher tudo aquilo que te faz feliz. Como não posso fazer isso, preparei este pequeno universo: um lugar onde cada detalhe existe para lembrar que você é amada, admirada e importante.
+
+Eu amo sua voz, seu jeito, suas particularidades, sua sensibilidade e até aquelas pequenas coisas que talvez você nem perceba que faz. Amo conhecer suas ideias, ouvir suas histórias e descobrir novas partes de você. Você não precisa ser perfeita, estar bem o tempo inteiro ou fazer qualquer coisa para merecer carinho.
+
+Quero que este novo ciclo — e todos os capítulos que ainda vamos escrever — tenha espaço para descanso, conquistas, recomeços, gargalhadas, sonhos e paz. Quero que você tenha motivos para sorrir e que nunca se esqueça de que merece ser tratada com ternura.
+
+Obrigado por existir e por dividir um pedaço da sua vida comigo. Quero continuar conhecendo você, respeitando seu tempo e construindo lembranças ao seu lado.
+
+<span class="sign">Com todo o meu amor,<br>seu Max. <span class="heart">♥</span></span></div></section>
+<section id="motivos"><div class="section-tag">capítulo III · infinitas pequenas coisas</div><h2>100 motivos para amar você</h2><p class="intro">Uma lista para você voltar sempre que quiser. E ainda existem milhares de motivos que só o tempo vai me deixar descobrir.</p><div class="panel"><ol class="reasons" id="reasons"></ol></div></section>
+<section id="galeria"><div class="section-tag">capítulo IV · pedaços de nós</div><h2>Nossas lembranças</h2><p class="intro">Desenhos, versões em anime, momentos e sonhos. Cada imagem guarda um pedacinho do nosso universo.</p><div class="romantic-gallery">
+<figure class="memory"><img src="fotos/lembranca-1.jpg" alt="Nosso beijo de Natal" loading="lazy"><figcaption>Um beijo sob as luzes de Natal</figcaption></figure>
+<figure class="memory"><img src="fotos/lembranca-2.jpg" alt="Desenho de vocês" loading="lazy"><figcaption>Um desenho feito com carinho</figcaption></figure>
+<figure class="memory"><img src="fotos/lembranca-3.png" alt="Vocês em versão anime" loading="lazy"><figcaption>Nosso próprio mundo de anime</figcaption></figure>
+<figure class="memory"><img src="fotos/lembranca-4.png" alt="Abraço na cozinha" loading="lazy"><figcaption>Um abraço que eu guardaria</figcaption></figure>
+<figure class="memory"><img src="fotos/lembranca-5.png" alt="Brincadeira de casamento" loading="lazy"><figcaption>Uma brincadeira cheia de sonhos</figcaption></figure>
+<figure class="memory"><img src="fotos/lembranca-6.jpg" alt="Retrato de casal" loading="lazy"><figcaption>Nossa pose de apaixonados</figcaption></figure>
+<figure class="memory"><img src="fotos/lembranca-7.png" alt="Vocês lado a lado" loading="lazy"><figcaption>Dois jeitos, um universo</figcaption></figure>
+<figure class="memory"><img src="fotos/lembranca-8.png" alt="Casamento dos sonhos" loading="lazy"><figcaption>Um sonho vestido de branco</figcaption></figure>
+<figure class="memory"><img src="fotos/lembranca-9.jpg" alt="Vocês em versão chibi" loading="lazy"><figcaption>Nosso lado mais fofinho</figcaption></figure>
+<figure class="memory"><img src="fotos/lembranca-10.png" alt="Outra lembrança de vocês" loading="lazy"><figcaption>Mais uma estrelinha da nossa história</figcaption></figure>
+</div></section>
+<section id="musica"><div class="section-tag">capítulo V · a trilha do nosso amor</div><h2>Golden Hour</h2><p class="intro">Você me contou dessa música uma vez. Talvez nem imagine, mas eu guardei o nome até hoje. Não é só uma canção tocando aqui: é um pedacinho de uma conversa nossa que ficou comigo, porque eu presto atenção em você — inclusive nas pequenas coisas.</p><div class="panel musicbox"><div class="music-note">♫</div><div class="music-title">golden hour · JVKE</div><p class="intro" style="margin-bottom:5px">Quero que ela acompanhe cada lembrança e cada palavra deste presente, do começo ao fim.</p><button class="btn" id="playSong" type="button">Tocar nossa música ♡</button><div id="player" style="width:100%;max-width:560px"></div><p class="small">A música começa quando você entrar no presente ou apertar o botão. Ela continua tocando enquanto você passeia pelo site. É necessário estar conectada à internet.</p></div></section>
+<section id="saudade"><div class="section-tag">capítulo VI · para qualquer momento</div><h2>Abra quando precisar</h2><p class="intro">Escolha uma cartinha. Guarde as palavras que quiser levar com você.</p><div class="grid">
+<div class="tile"><b>Quando bater a saudade</b><p>Feche os olhos por um instante e imagine um abraço demorado. A distância está entre nossos corpos, mas não apaga o carinho que sinto por você.</p></div>
+<div class="tile"><b>Quando o dia for difícil</b><p>Você não precisa resolver tudo hoje. Respire, descanse e se trate com a mesma gentileza que merece. Não precisa fingir estar bem para merecer amor.</p></div>
+<div class="tile"><b>Quando duvidar de si</b><p>Espero que consiga enxergar um pouco da beleza que existe em você. Seu valor não depende de produtividade, aparência ou de acertar sempre.</p></div>
+<div class="tile"><b>Quando quiser sorrir</b><p>Ainda temos tantas conversas, piadas internas, músicas e memórias para inventar. Nosso próximo capítulo ainda está esperando.</p></div>
+</div></section>
+<section id="futuro"><div class="section-tag">capítulo VII · tudo que ainda floresce</div><h2>Nossos próximos capítulos</h2><p class="intro">Não como uma promessa de que tudo será perfeito, mas como um convite para continuar sonhando e construindo com carinho.</p><div class="grid">
+<div class="tile"><b>O primeiro abraço</b><p>Trocar a tela por um abraço demorado, sem precisar contar os quilômetros.</p></div>
+<div class="tile"><b>Pequenas rotinas</b><p>Compartilhar refeições, filmes, conversas bobas e dias comuns.</p></div>
+<div class="tile"><b>Novas memórias</b><p>Conhecer lugares, registrar momentos e criar nossas próprias tradições.</p></div>
+<div class="tile"><b>Escolher o cuidado</b><p>Continuar conversando, respeitando limites e cuidando da relação nos dias bons e difíceis.</p></div>
+<div class="tile"><b>Nossos mundos favoritos</b><p>Continuar dividindo histórias, animes, personagens, dublagens e tudo aquilo que faz nossos olhos brilharem.</p></div>
+</div></section>
+<section id="final"><div class="section-tag">último capítulo · uma surpresa só sua</div><h2>Antes de ir...</h2><div class="panel center"><p class="gold" style="font-family:'IM Fell English',serif;font-size:1.8rem">Kemmy, este universo tem o seu nome.</p><p class="letter">Se as estrelas pudessem guardar mensagens, cada uma guardaria uma lembrança nossa. Se a noite pudesse falar, contaria que existe alguém do outro lado da distância torcendo pela sua felicidade.
+
+Que seu novo ciclo seja gentil com você. Que nunca faltem motivos para florescer, coragem para recomeçar e amor para aquecer seus dias.
+
+Feliz nosso dia, minha deusa. Obrigado por ser parte da minha história. Eu lembro do seu pedido de namoro, da música que você me apresentou e de tantas pequenas coisas que talvez você nem imagine que eu guardei.
+
+Eu te amo. <span class="heart">♥</span></p><button class="btn" id="secretButton" type="button">Abrir a última estrelinha ✨</button><p id="secret" class="gold" style="font-family:'IM Fell English',serif;font-size:1.8rem">Meu lugar favorito é onde posso compartilhar a vida com você. ♡</p></div></section>
+</main>
+<footer>Feito com amor, especialmente para Kemmy.<br><span class="gold">✦ que este universo sempre te lembre do quanto você é especial ✦</span><p class="small">KEMMY — MEU UNIVERSO · uma história escrita a dois</p></footer>
+<script>
+const starBox=document.getElementById('stars');
+for(let i=0;i<150;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--speed',(1.7+Math.random()*4)+'s');starBox.appendChild(s)}
+function makePetal(){const p=document.createElement('span');p.className='petal';p.textContent=['✦','✧','❧','♥'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(9+Math.random()*8)+'s';p.style.fontSize=(10+Math.random()*13)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),18000)}
+setInterval(makePetal,1200);
+const reasons=[
+"Seu jeito único de existir","Sua voz e sua interpretação","Sua sensibilidade","Seu senso de humor","Suas ideias","Sua criatividade","Seu carinho nos pequenos gestos","A forma como você conta histórias","Sua personalidade","Seu sorriso",
+"Seu jeito de demonstrar afeto","Sua coragem de continuar","Sua imaginação","Seu olhar sobre o mundo","Suas manias adoráveis","Sua companhia","Nossas conversas","Nossas brincadeiras","As músicas que compartilhamos","A saudade que vira expectativa",
+"Seu talento","Sua dedicação ao que ama","Sua maneira de pensar","Sua espontaneidade","Sua delicadeza","Sua força nos dias difíceis","Seu jeito de rir","Sua curiosidade","Sua autenticidade","Sua presença",
+"Os detalhes que só eu percebo","As mensagens inesperadas","As chamadas que aproximam","Os planos que fazemos","As nossas piadas internas","Sua forma de falar","Seu gosto por histórias","Sua expressividade","Sua individualidade","O mundo que existe dentro de você",
+"Porque você me inspira","Porque posso aprender com você","Porque sua companhia importa","Porque gosto de te conhecer","Porque você é única","Porque você tem sonhos","Porque você tem opiniões próprias","Porque você me faz pensar","Porque você torna dias comuns especiais","Porque você é você",
+"Seu jeito de cuidar","Sua honestidade","Sua capacidade de recomeçar","Sua paixão pelas coisas que ama","Seu lado romântico","Seu lado tímido","Seu jeito brincalhão","Sua inteligência","Sua presença mesmo de longe","Cada detalhe que faz você ser você",
+"Cada lembrança que construímos","Cada conversa até tarde","Cada bom-dia","Cada boa-noite","Cada áudio seu","Cada vídeo compartilhado","Cada vez que rimos juntos","Cada plano de encontro","Cada música que lembra você","Cada pequeno detalhe nosso",
+"Porque merece ser celebrada","Porque sua felicidade importa","Porque seus sentimentos merecem respeito","Porque você merece descanso","Porque você merece cuidado","Porque você merece ser ouvida","Porque você merece gentileza","Porque você merece realizar sonhos","Porque você merece dias leves","Porque sua história importa",
+"Quero descobrir mais sobre você","Quero viver novas experiências ao seu lado","Quero colecionar mais lembranças","Quero ouvir suas histórias","Quero dividir momentos simples","Quero apoiar seus sonhos sem apagar os meus","Quero respeitar seu espaço","Quero aprender a amar melhor","Quero continuar escolhendo o diálogo","E porque, entre tantas pessoas, é você quem eu amo"
+];
+const list=document.getElementById('reasons');reasons.forEach(reason=>{const li=document.createElement('li');li.textContent=reason;list.appendChild(li)});
+let songStarted=false;
+function startOurSong(){
+  if(!songStarted){
+    const player=document.getElementById('player');
+    player.innerHTML='<iframe width="100%" height="180" src="https://www.youtube-nocookie.com/embed/PEM0Vs8jf1w?autoplay=1&rel=0" title="JVKE - golden hour" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    songStarted=true;
+    document.getElementById('playSong').textContent='Nossa música está tocando ♡';
+  }
+}
+document.getElementById('enterUniverse').addEventListener('click',()=>{
+  startOurSong();
+  document.getElementById('historia').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('playSong').addEventListener('click',startOurSong);
+document.getElementById('secretButton').addEventListener('click',()=>{document.getElementById('secret').style.display='block';document.getElementById('secretButton').style.display='none'});
+</script>
+</body></html>

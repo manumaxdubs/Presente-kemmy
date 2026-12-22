@@ -1,0 +1,29 @@
+KEMMY — MEU UNIVERSO | EDIÇÃO GÓTICA ROMÂNTICA
+
+Conteúdo:
+- Abertura com nome em destaque e animação de revelação, estrelas cintilantes e halo dourado.
+- Ao tocar em “Entre no nosso universo”, Golden Hour (JVKE) começa e acompanha a navegação pelo site.
+- Uma mensagem especial explica que você guardou a música que ela comentou com você.
+- Paleta preto, vinho, vermelho, dourado envelhecido e rosa queimado.
+- Cartas, 100 motivos, galeria com as 10 imagens enviadas, Golden Hour (JVKE), cartinhas e surpresa final.
+- Layout responsivo para celular e computador.
+
+Como testar:
+1. Extraia o ZIP.
+2. Abra index.html em um navegador.
+3. Toque em “Entre no nosso universo” para iniciar Golden Hour; se preferir, também pode iniciar pelo botão da seção “Nossa música”.
+
+Como publicar:
+- Envie a pasta completa para um serviço de hospedagem estática gratuito, como GitHub Pages ou Netlify.
+- Mantenha a pasta fotos junto de index.html.
+
+Privacidade:
+O link de uma hospedagem estática comum pode ser aberto por qualquer pessoa que o receba. Enviar o link apenas para Kemmy não equivale a proteção por senha. Para acesso realmente restrito, configure autenticação no serviço de hospedagem.
+
+Observações:
+- A fonte decorativa é carregada do Google Fonts; se estiver offline, haverá fontes substitutas.
+- A música é incorporada pelo YouTube e depende de conexão e disponibilidade da incorporação.
+- Revise as mensagens e substitua qualquer frase que não soe como algo que você diria antes de compartilhar.
+
+PERSONALIZAÇÃO AFETIVA ADICIONAL:
+Foi incluída uma seção “As pequenas coisas que guardo”, com referências positivas ao pedido de namoro, à dublagem/fandub dela, à música Golden Hour que ela comentou, ao apelido “minha deusa”, ao gosto dela por leitura e aos momentos virtuais do casal. Também há uma referência geral aos mundos de histórias, animes e personagens que vocês podem compartilhar.
