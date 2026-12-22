@@ -21,6 +21,7 @@ main,.nav,footer{position:relative;z-index:1}.hero{min-height:100svh;display:fle
 @keyframes halo{to{transform:scale(1.08);opacity:.5}}
 .ornament{color:var(--gold);font-size:1.4rem;letter-spacing:.5em}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-top:15px}
 .hero h1{font-family:'IM Fell English',serif;font-size:clamp(3.4rem,13vw,8.8rem);font-weight:400;letter-spacing:.15em;margin:18px 0 8px;color:#f1d9a7;opacity:1;perspective:700px;position:relative;filter:drop-shadow(0 0 16px #c98c68aa) drop-shadow(0 0 38px #8e173b88)}
+body:not(.started) .hero h1 .name-letter{animation:none;opacity:0;transform:translateY(42px) rotateY(-85deg) rotateX(-35deg) scale(.55)}
 .hero h1 .name-letter{display:inline-block;opacity:0;transform:translateY(42px) rotateY(-85deg) rotateX(-35deg) scale(.55);transform-origin:50% 80%;background:linear-gradient(105deg,#8d542b 0%,#d9ad61 18%,#fff4c9 34%,#fff 45%,#e7bd70 58%,#fff0bd 72%,#9c6337 100%);background-size:300% 100%;background-position:100% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 0 5px #e9bd70aa);animation:letterBloom 1.35s cubic-bezier(.16,1,.3,1) forwards,nameShine 3.2s ease-in-out 2.4s infinite}
 .hero h1 .name-letter:nth-child(1){animation-delay:1.2s,2.8s}.hero h1 .name-letter:nth-child(2){animation-delay:1.38s,2.8s}.hero h1 .name-letter:nth-child(3){animation-delay:1.56s,2.8s}.hero h1 .name-letter:nth-child(4){animation-delay:1.74s,2.8s}.hero h1 .name-letter:nth-child(5){animation-delay:1.92s,2.8s}
 .hero h1:after{content:"";display:block;height:3px;width:0;margin:10px auto 0;background:linear-gradient(90deg,transparent,#c99a4b,#fff9dc,#fff,#c99a4b,transparent);box-shadow:0 0 8px #f7d98a,0 0 20px #e8b85c;animation:goldenUnderline 1.25s ease-out 2.55s forwards}
@@ -65,10 +66,12 @@ footer{text-align:center;padding:60px 20px;color:#bda6aa;border-top:1px solid #6
 .hero .eyebrow{position:relative;z-index:3}
 .hero h1,.hero .subtitle,.hero>p,.hero>.btn,.hero>.small,.hero>.ornament{position:relative;z-index:3}
 @media(prefers-reduced-motion:reduce){.lantern,.wish-star{animation:none!important;display:none!important}.hero h1 .name-letter{opacity:1;transform:none;animation:none!important;background:none;color:#f1d9a7;-webkit-text-fill-color:#f1d9a7}.hero h1:after{width:78%;animation:none!important}}
+#musicGate{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:28px;background:radial-gradient(ellipse at 50% 35%,#421126 0,#180914 48%,#080609 100%);text-align:center;transition:opacity .8s ease,visibility .8s ease}#musicGate.dismissed{opacity:0;visibility:hidden;pointer-events:none}.gate-card{max-width:440px;width:100%;padding:36px 24px;border:1px solid #c9a96b66;background:#0b080dcc;box-shadow:0 0 70px #8d173833,inset 0 0 35px #8d173822}.gate-ornament{font-size:2rem;color:#c9a96b;margin-bottom:18px}.gate-title{font-family:"IM Fell English",serif;font-size:clamp(2rem,8vw,3.2rem);color:#f1d9a7;margin:0 0 12px}.gate-copy{color:#d0bdc1;line-height:1.8;font-size:1.15rem;margin:0 0 20px}.gate-button{border:1px solid #c9a96b;background:linear-gradient(135deg,#6b1736,#160a12);color:#f7e8ca;padding:16px 25px;letter-spacing:.12em;font:12px Arial,sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:0 0 25px #a51d3d55}.gate-button:active{transform:scale(.98)}
 
 </style>
 </head>
 <body>
+<div id="musicGate"><div class="gate-card"><div class="gate-ornament">✧ ♡ ✧</div><h1 class="gate-title">Um presente para você</h1><p class="gate-copy">Antes de abrir nosso universo, quero que nossa música acompanhe este momento.</p><button class="gate-button" id="startExperience" type="button">▶ Começar nossa música</button><p class="small" style="margin:18px 0 0">Golden Hour · JVKE</p></div></div>
 <div id="stars" aria-hidden="true"></div>
 <header class="hero" id="inicio">
  <div class="lantern-sky" id="lanternSky" aria-hidden="true"></div>
@@ -77,7 +80,7 @@ footer{text-align:center;padding:60px 20px;color:#bda6aa;border-top:1px solid #6
  <h1 id="name" aria-label="KEMMY"><span class="name-letter">K</span><span class="name-letter">E</span><span class="name-letter">M</span><span class="name-letter">M</span><span class="name-letter">Y</span></h1>
  <div class="subtitle">meu amor, minha estrela mais bonita</div>
  <p>Entre bilhões de estrelas, este pequeno universo leva o seu nome. Cada detalhe foi preparado para celebrar você e tudo o que significa para mim.</p>
- <button class="btn" id="enterUniverse" type="button">Entre no nosso universo ♡</button>
+ <button class="btn" id="enterUniverse" type="button">Descobrir nosso universo ♡</button>
  <div class="small" style="margin-top:24px;letter-spacing:.2em">✦ DESLIZE PARA DESCOBRIR ✦</div>
 </header>
 <nav class="nav">
@@ -151,7 +154,7 @@ Obrigado por existir e por dividir um pedaço da sua vida comigo. Quero continua
 <figure class="memory"><img src="fotos/file_00000000a62c82129cb3d1213591625d.png" alt="Um momento a três no nosso anime" loading="lazy"><figcaption>Um momento a três no nosso anime</figcaption></figure>
 <figure class="memory"><img src="fotos/file_00000000c938820e8e2239abafaf143a.png" alt="Um sonho vestido de branco" loading="lazy"><figcaption>Um sonho vestido de branco</figcaption></figure>
 </div></section>
-<section id="musica"><div class="section-tag">capítulo V · a trilha do nosso amor</div><h2>Golden Hour</h2><p class="intro">Você me contou dessa música uma vez. Talvez nem imagine, mas eu guardei o nome até hoje. Não é só uma canção tocando aqui: é um pedacinho de uma conversa nossa que ficou comigo, porque eu presto atenção em você — inclusive nas pequenas coisas.</p><div class="panel musicbox"><div class="music-note">♫</div><div class="music-title">golden hour · JVKE</div><p class="intro" style="margin-bottom:5px">Quero que ela acompanhe cada lembrança e cada palavra deste presente, do começo ao fim.</p><button class="btn" id="playSong" type="button">Tocar nossa música ♡</button><div id="player" style="width:100%;max-width:560px"></div><p class="small">A música começa quando você entrar no presente ou apertar o botão. Ela continua tocando enquanto você passeia pelo site. É necessário estar conectada à internet.</p></div></section>
+<section id="musica"><div class="section-tag">capítulo V · a trilha do nosso amor</div><h2>Golden Hour</h2><p class="intro">Você me contou dessa música uma vez. Talvez nem imagine, mas eu guardei o nome até hoje. Não é só uma canção tocando aqui: é um pedacinho de uma conversa nossa que ficou comigo, porque eu presto atenção em você — inclusive nas pequenas coisas.</p><div class="panel musicbox"><div class="music-note">♫</div><div class="music-title">golden hour · JVKE</div><p class="intro" style="margin-bottom:5px">Quero que ela acompanhe cada lembrança e cada palavra deste presente, do começo ao fim.</p><button class="btn" id="playSong" type="button">Tocar nossa música ♡</button><div id="player" style="width:100%;max-width:560px"></div><p class="small">A música escolhida no início acompanha este presente. É necessário estar conectada à internet.</p></div></section>
 <section id="saudade"><div class="section-tag">capítulo VI · para qualquer momento</div><h2>Abra quando precisar</h2><p class="intro">Escolha uma cartinha. Guarde as palavras que quiser levar com você.</p><div class="grid">
 <div class="tile"><b>Quando bater a saudade</b><p>Feche os olhos por um instante e imagine um abraço demorado. A distância está entre nossos corpos, mas não apaga o carinho que sinto por você.</p></div>
 <div class="tile"><b>Quando o dia for difícil</b><p>Você não precisa resolver tudo hoje. Respire, descanse e se trate com a mesma gentileza que merece. Não precisa fingir estar bem para merecer amor.</p></div>
@@ -177,12 +180,13 @@ Eu te amo. <span class="heart">♥</span></p><button class="btn" id="secretButto
 <script>
 const starBox=document.getElementById('stars');
 for(let i=0;i<150;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--speed',(1.7+Math.random()*4)+'s');starBox.appendChild(s)}
-// Pequenas estrelas atravessam o céu e se encontram no nome dela.
+// As animações da capa começam somente depois do toque inicial, junto com a música.
 const hero=document.querySelector('.hero');
-for(let i=0;i<34;i++){const w=document.createElement('i');w.className='wish-star';w.style.left=(Math.random()*100)+'%';w.style.top=(18+Math.random()*62)+'%';w.style.setProperty('--tx',(42+Math.random()*16-(parseFloat(w.style.left)||50)/2)+'vw');w.style.setProperty('--ty',(34+Math.random()*20)+'px');w.style.animationDelay=(Math.random()*1.1)+'s';hero.appendChild(w);setTimeout(()=>w.remove(),3400)}
-// Lanternas douradas sobem suavemente pelo céu, inspiradas no clima de Enrolados.
 const lanternSky=document.getElementById('lanternSky');
-for(let i=0;i<17;i++){const l=document.createElement('i');l.className='lantern';l.style.left=(4+Math.random()*92)+'%';l.style.setProperty('--duration',(17+Math.random()*17)+'s');l.style.setProperty('--delay',(-Math.random()*28)+'s');l.style.setProperty('--sway',(Math.random()*90-45)+'px');l.style.transform='scale('+(0.55+Math.random()*.75)+')';lanternSky.appendChild(l)}
+function startCoverAnimations(){
+ for(let i=0;i<34;i++){const w=document.createElement('i');w.className='wish-star';w.style.left=(Math.random()*100)+'%';w.style.top=(18+Math.random()*62)+'%';w.style.setProperty('--tx',(42+Math.random()*16-(parseFloat(w.style.left)||50)/2)+'vw');w.style.setProperty('--ty',(34+Math.random()*20)+'px');w.style.animationDelay=(Math.random()*1.1)+'s';hero.appendChild(w);setTimeout(()=>w.remove(),3400)}
+ for(let i=0;i<17;i++){const l=document.createElement('i');l.className='lantern';l.style.left=(4+Math.random()*92)+'%';l.style.setProperty('--duration',(17+Math.random()*17)+'s');l.style.setProperty('--delay',(-Math.random()*28)+'s');l.style.setProperty('--sway',(Math.random()*90-45)+'px');l.style.transform='scale('+(0.55+Math.random()*.75)+')';lanternSky.appendChild(l)}
+}
 function makePetal(){const p=document.createElement('span');p.className='petal';p.textContent=['✦','✧','❧','♥'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(9+Math.random()*8)+'s';p.style.fontSize=(10+Math.random()*13)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),18000)}
 setInterval(makePetal,1200);
 const reasons=[
@@ -216,8 +220,14 @@ function startOurSong(){
     document.getElementById('playSong').textContent='Nossa música está tocando ♡';
   }
 }
-document.getElementById('enterUniverse').addEventListener('click',()=>{
+document.getElementById('startExperience').addEventListener('click',()=>{
   startOurSong();
+  document.body.classList.add('started');
+  startCoverAnimations();
+  document.getElementById('musicGate').classList.add('dismissed');
+  setTimeout(()=>document.getElementById('musicGate').remove(),900);
+});
+document.getElementById('enterUniverse').addEventListener('click',()=>{
   document.getElementById('historia').scrollIntoView({behavior:'smooth'});
 });
 document.getElementById('playSong').addEventListener('click',startOurSong);
