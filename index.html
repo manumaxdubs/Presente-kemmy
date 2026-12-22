@@ -20,7 +20,7 @@ main,.nav,footer{position:relative;z-index:1}.hero{min-height:100svh;display:fle
 .hero:before{content:"";position:absolute;width:min(78vw,650px);aspect-ratio:1;border:1px solid #c9a96b33;border-radius:50%;box-shadow:0 0 90px #8d173833,inset 0 0 90px #8d173822;z-index:-1;animation:halo 8s ease-in-out infinite alternate}
 @keyframes halo{to{transform:scale(1.08);opacity:.5}}
 .ornament{color:var(--gold);font-size:1.4rem;letter-spacing:.5em}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-top:15px}
-.hero h1{font-family:'IM Fell English',serif;font-size:clamp(3.4rem,13vw,8.8rem);font-weight:400;letter-spacing:.15em;margin:18px 0 8px;color:#f1d9a7;text-shadow:0 0 12px #c98c68,0 0 45px #8e173b;opacity:0;animation:nameReveal 3.2s .4s forwards}
+.hero h1{font-family:'IM Fell English',serif;font-size:clamp(3.4rem,13vw,8.8rem);font-weight:400;letter-spacing:.15em;margin:18px 0 8px;color:#f1d9a7;text-shadow:0 0 12px #c98c68,0 0 45px #8e173b;opacity:0;animation:nameReveal 3.2s 1.8s forwards}
 @keyframes nameReveal{0%{opacity:0;filter:blur(12px);letter-spacing:.8em;text-shadow:0 0 60px #e8c98a}65%{opacity:1}100%{opacity:1;filter:blur(0);letter-spacing:.15em}}
 .hero .subtitle{font-family:'IM Fell English',serif;font-style:italic;color:#e1c6c3;font-size:clamp(1.2rem,3vw,1.7rem);margin:0 0 12px}
 .hero p{max-width:560px;color:#d0bdc1;line-height:1.8;font-size:1.18rem}
@@ -47,11 +47,26 @@ h2{text-align:center;font-family:'IM Fell English',serif;font-size:clamp(2.3rem,
 footer{text-align:center;padding:60px 20px;color:#bda6aa;border-top:1px solid #63374755;line-height:1.9;background:#05040788}
 @media(max-width:600px){.reasons{columns:1}.nav{gap:0}.nav a{font-size:9px;padding:8px 6px}.memory img{height:270px}section{padding:70px 18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Capa mágica: estrelas em movimento e lanternas douradas */
+.hero{overflow:hidden;background:radial-gradient(ellipse at 50% 78%,#54203a55 0,transparent 52%)}
+.lantern-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.lantern{position:absolute;bottom:-100px;width:25px;height:36px;border-radius:9px 9px 7px 7px;background:linear-gradient(90deg,#9d542d,#f9d88c 48%,#a45b31);box-shadow:0 0 18px 5px #ffc66b66,0 0 55px 12px #e8a34b33;opacity:0;animation:lanternRise var(--duration) linear var(--delay) infinite}
+.lantern:before{content:"";position:absolute;left:4px;right:4px;top:-5px;height:5px;border-radius:50%;background:#f7d89a}
+.lantern:after{content:"";position:absolute;left:9px;right:9px;bottom:-5px;height:5px;background:#e8b86c;border-radius:50%}
+@keyframes lanternRise{0%{transform:translate3d(0,0,0) rotate(-5deg);opacity:0}12%{opacity:.85}80%{opacity:.7}100%{transform:translate3d(var(--sway),-120vh,0) rotate(8deg);opacity:0}}
+.wish-star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff2c9;box-shadow:0 0 8px 3px #f5d58a,0 0 24px 6px #dba85b;pointer-events:none;z-index:2;animation:starGather 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes starGather{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+.hero .eyebrow{position:relative;z-index:3}
+.hero h1,.hero .subtitle,.hero>p,.hero>.btn,.hero>.small,.hero>.ornament{position:relative;z-index:3}
+@media(prefers-reduced-motion:reduce){.lantern,.wish-star{animation:none!important;display:none!important}}
+
 </style>
 </head>
 <body>
 <div id="stars" aria-hidden="true"></div>
 <header class="hero" id="inicio">
+ <div class="lantern-sky" id="lanternSky" aria-hidden="true"></div>
  <div class="ornament">✧ ❦ ✧</div>
  <div class="eyebrow">um universo escrito para você</div>
  <h1 id="name">KEMMY</h1>
@@ -157,6 +172,12 @@ Eu te amo. <span class="heart">♥</span></p><button class="btn" id="secretButto
 <script>
 const starBox=document.getElementById('stars');
 for(let i=0;i<150;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.setProperty('--speed',(1.7+Math.random()*4)+'s');starBox.appendChild(s)}
+// Pequenas estrelas atravessam o céu e se encontram no nome dela.
+const hero=document.querySelector('.hero');
+for(let i=0;i<34;i++){const w=document.createElement('i');w.className='wish-star';w.style.left=(Math.random()*100)+'%';w.style.top=(18+Math.random()*62)+'%';w.style.setProperty('--tx',(42+Math.random()*16-(parseFloat(w.style.left)||50)/2)+'vw');w.style.setProperty('--ty',(34+Math.random()*20)+'px');w.style.animationDelay=(Math.random()*1.1)+'s';hero.appendChild(w);setTimeout(()=>w.remove(),3400)}
+// Lanternas douradas sobem suavemente pelo céu, inspiradas no clima de Enrolados.
+const lanternSky=document.getElementById('lanternSky');
+for(let i=0;i<17;i++){const l=document.createElement('i');l.className='lantern';l.style.left=(4+Math.random()*92)+'%';l.style.setProperty('--duration',(17+Math.random()*17)+'s');l.style.setProperty('--delay',(-Math.random()*28)+'s');l.style.setProperty('--sway',(Math.random()*90-45)+'px');l.style.transform='scale('+(0.55+Math.random()*.75)+')';lanternSky.appendChild(l)}
 function makePetal(){const p=document.createElement('span');p.className='petal';p.textContent=['✦','✧','❧','♥'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'vw';p.style.setProperty('--drift',(Math.random()*180-90)+'px');p.style.animationDuration=(9+Math.random()*8)+'s';p.style.fontSize=(10+Math.random()*13)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),18000)}
 setInterval(makePetal,1200);
 const reasons=[
